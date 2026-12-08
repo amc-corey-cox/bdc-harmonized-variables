@@ -18,6 +18,7 @@ declare -A COHORT_MAP=(
     ["FHS/FHS-v35"]="FHS-ingest"
     ["HCHS/HCHS-v2"]="HCHS-ingest"
     ["JHS/JHS-v7"]="JHS-ingest"
+    ["LTRC/LTRC-v4"]="LTRC-ingest"
     ["MESA/MESA-v13"]="MESA-ingest"
     ["SPIROMICS/SPIROMICS-v1"]="SPIROMICS-ingest"
     ["WHI/WHI-v12"]="WHI-ingest"

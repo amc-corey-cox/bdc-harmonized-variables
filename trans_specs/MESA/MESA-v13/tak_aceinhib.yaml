@@ -1,224 +1,300 @@
 - class_derivations:
     DrugExposure:
       populated_from: pht001111
+      filter_rows: "str({phv00083083}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00082638
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00082638}) + ":MESA")'
         associated_visit:
-          value: MESA AIR EXAM
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00082638}) + ":MESA AIR EXAM")'
+        age_at_exposure_start:
+          expr: case(({phv00083083} == 1, {phv00082999} * 365))
         drug_concept:
-          expr: case(({phv00083083} == 1, "RxCUI:C09A"))
+          value: ATC:C09A
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00083083
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001111
+      filter_rows: "str({phv00083084}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00082638
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00082638}) + ":MESA")'
         associated_visit:
-          value: MESA AIR EXAM
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00082638}) + ":MESA AIR EXAM")'
+        age_at_exposure_start:
+          expr: case(({phv00083084} == 1, {phv00082999} * 365))
         drug_concept:
-          expr: case(({phv00083084} == 1, "RxCUI:C09BA"))
+          value: ATC:C09BA
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00083084
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001116
+      filter_rows: "str({phv00085328}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00084441
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00084441}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 1
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00084441}) + ":MESA CLASSIC EXAM 1")'
+        age_at_exposure_start:
+          expr: case(({phv00085328} == 1, {phv00085237} * 365))
         drug_concept:
-          expr: case(({phv00085328} == 1, "RxCUI:C09A"))
+          value: ATC:C09A
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00085328
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001116
+      filter_rows: "str({phv00085329}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00084441
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00084441}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 1
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00084441}) + ":MESA CLASSIC EXAM 1")'
+        age_at_exposure_start:
+          expr: case(({phv00085329} == 1, {phv00085237} * 365))
         drug_concept:
-          expr: case(({phv00085329} == 1, "RxCUI:C09BA"))
+          value: ATC:C09BA
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00085329
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001118
+      filter_rows: "str({phv00086001}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00085772
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00085772}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 2
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00085772}) + ":MESA CLASSIC EXAM 2")'
         drug_concept:
-          expr: case(({phv00086001} == 1, "RxCUI:C09A"))
+          value: ATC:C09A
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00086001
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001118
+      filter_rows: "str({phv00086002}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00085772
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00085772}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 2
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00085772}) + ":MESA CLASSIC EXAM 2")'
         drug_concept:
-          expr: case(({phv00086002} == 1, "RxCUI:C09BA"))
+          value: ATC:C09BA
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00086002
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001119
+      filter_rows: "str({phv00086483}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00086258
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00086258}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 3
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00086258}) + ":MESA CLASSIC EXAM 3")'
         drug_concept:
-          expr: case(({phv00086483} == 1, "RxCUI:C09A"))
+          value: ATC:C09A
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00086483
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001119
+      filter_rows: "str({phv00086484}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00086258
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00086258}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 3
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00086258}) + ":MESA CLASSIC EXAM 3")'
         drug_concept:
-          expr: case(({phv00086484} == 1, "RxCUI:C09BA"))
+          value: ATC:C09BA
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00086484
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001120
+      filter_rows: "str({phv00086920}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00086726
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00086726}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 4
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00086726}) + ":MESA CLASSIC EXAM 4")'
         drug_concept:
-          expr: case(({phv00086920} == 1, "RxCUI:C09A"))
+          value: ATC:C09A
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00086920
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001120
+      filter_rows: "str({phv00086921}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00086726
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00086726}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 4
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00086726}) + ":MESA CLASSIC EXAM 4")'
         drug_concept:
-          expr: case(({phv00086921} == 1, "RxCUI:C09BA"))
+          value: ATC:C09BA
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00086921
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001121
+      filter_rows: "str({phv00087304}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00087070
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00087070}) + ":MESA")'
         associated_visit:
-          value: MESA FAMILY
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00087070}) + ":MESA FAMILY")'
+        age_at_exposure_start:
+          expr: case(({phv00087304} == 1, {phv00087154} * 365))
         drug_concept:
-          expr: case(({phv00087304} == 1, "RxCUI:C09A"))
+          value: ATC:C09A
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00087304
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht001121
+      filter_rows: "str({phv00087305}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00087070
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00087070}) + ":MESA")'
         associated_visit:
-          value: MESA FAMILY
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00087070}) + ":MESA FAMILY")'
+        age_at_exposure_start:
+          expr: case(({phv00087305} == 1, {phv00087154} * 365))
         drug_concept:
-          expr: case(({phv00087305} == 1, "RxCUI:C09BA"))
+          value: ATC:C09BA
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00087305
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht003086
+      filter_rows: "str({phv00175329}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00174584
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00174584}) + ":MESA")'
         associated_visit:
-          value: MESA AIR EXAM 5
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00174584}) + ":MESA AIR EXAM 5")'
         drug_concept:
-          expr: case(({phv00175329} == 1, "RxCUI:C09A"))
+          value: ATC:C09A
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00175329
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht003086
+      filter_rows: "str({phv00175330}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00174584
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00174584}) + ":MESA")'
         associated_visit:
-          value: MESA AIR EXAM 5
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00174584}) + ":MESA AIR EXAM 5")'
         drug_concept:
-          expr: case(({phv00175330} == 1, "RxCUI:C09BA"))
+          value: ATC:C09BA
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00175330
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht003091
+      filter_rows: "str({phv00176752}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00176007
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00176007}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 5
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00176007}) + ":MESA CLASSIC EXAM 5")'
         drug_concept:
-          expr: case(({phv00176752} == 1, "RxCUI:C09A"))
+          value: ATC:C09A
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00176752
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht003091
+      filter_rows: "str({phv00176753}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00176007
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00176007}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 5
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00176007}) + ":MESA CLASSIC EXAM 5")'
         drug_concept:
-          expr: case(({phv00176753} == 1, "RxCUI:C09BA"))
+          value: ATC:C09BA
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00176753
+          value_mappings:
+            '0': ABSENT
+            '1': PRESENT

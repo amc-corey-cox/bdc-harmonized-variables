@@ -1,0 +1,12 @@
+- class_derivations:
+    Participant:
+      populated_from: pht001559
+      slot_derivations:
+        id:
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00112417}) + ":CARDIA")'
+        identity:
+          expr: 'str({phv00112417})'
+        member_of_research_study:
+          value: phs000285
+        associated_person:
+          expr: 'uuid5("https://w3id.org/bdchm/Person", str({dbGaP_Subject_ID}))'

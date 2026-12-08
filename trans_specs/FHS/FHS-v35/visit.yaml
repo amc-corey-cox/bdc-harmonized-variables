@@ -1,22 +1,34 @@
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177927} == 1'
       slot_derivations:
         id:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 1'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), 
-                 ({phv00177928} == 1, ''FHS OFFSPRING''), 
-                 ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), 
-                 ({phv00177928} == 3, ''FHS GENERATION 3''), 
-                 ({phv00177928} == 7, ''FHS OMNI 1''), 
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''),
+                 ({phv00177928} == 1, ''FHS OFFSPRING''),
+                 ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''),
+                 ({phv00177928} == 3, ''FHS GENERATION 3''),
+                 ({phv00177928} == 7, ''FHS OMNI 1''),
                  ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 1'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177930} * 365'
         age_at_visit_end:
           expr: '{phv00177930} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht004813.phv00565431
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
@@ -24,15 +36,27 @@
         id:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 2'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''),
+            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''),
             ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 2'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177932} * 365'
         age_at_visit_end:
           expr: '{phv00177932} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht004814.phv00251057
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': NON_HOSPITAL_INSTITUTION
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
@@ -40,518 +64,741 @@
         id:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 3'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''),
+            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''),
             ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 3'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177934} * 365'
         age_at_visit_end:
           expr: '{phv00177934} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht004815.phv00251531
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': NON_HOSPITAL_INSTITUTION
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0 or {phv00177928} == 1 or {phv00177928} == 3 or {phv00177928} == 7 or {phv00177928} == 72'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 4'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 4'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 4'''
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 4'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177936} * 365'
         age_at_visit_end:
           expr: '{phv00177936} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht005140.phv00254283
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': NON_HOSPITAL_INSTITUTION
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0 or {phv00177928} == 1 or {phv00177928} == 7'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 5'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 5'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 5'''
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 5'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177938} * 365'
         age_at_visit_end:
           expr: '{phv00177938} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht015104.phv00545435
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': TELEHEALTH
+        #   '8': OUTPATIENT
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0 or {phv00177928} == 1 or {phv00177928} == 7'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 6'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 6'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 6'''
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 6'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177940} * 365'
         age_at_visit_end:
           expr: '{phv00177940} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0 or {phv00177928} == 1 or {phv00177928} == 7'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 7'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 7'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 7'''
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 7'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177942} * 365'
         age_at_visit_end:
           expr: '{phv00177942} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0 or {phv00177928} == 1 or {phv00177928} == 7'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 8'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 8'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 8'''
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 8'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177944} * 365'
         age_at_visit_end:
           expr: '{phv00177944} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0 or {phv00177928} == 1 or {phv00177928} == 7'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 9'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 9'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 9'''
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 9'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177946} * 365'
         age_at_visit_end:
           expr: '{phv00177946} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht005140.phv00254283
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': NON_HOSPITAL_INSTITUTION
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0 or {phv00177928} == 1 or {phv00177928} == 7'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 10'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 10'')'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 10'''
+          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 7, ''FHS OMNI 1''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 10'''
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177948} * 365'
         age_at_visit_end:
           expr: '{phv00177948} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht015104.phv00545435
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': TELEHEALTH
+        #   '8': OUTPATIENT
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 11'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 11")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 11'''
+          value: FHS ORIGINAL EXAM 11
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177950} * 365'
         age_at_visit_end:
           expr: '{phv00177950} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 12'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 12")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 12'''
+          value: FHS ORIGINAL EXAM 12
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177952} * 365'
         age_at_visit_end:
           expr: '{phv00177952} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 13'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 13")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 13'''
+          value: FHS ORIGINAL EXAM 13
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177954} * 365'
         age_at_visit_end:
           expr: '{phv00177954} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 14'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 14")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 14'''
+          value: FHS ORIGINAL EXAM 14
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177956} * 365'
         age_at_visit_end:
           expr: '{phv00177956} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 15'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 15")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 15'''
+          value: FHS ORIGINAL EXAM 15
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177958} * 365'
         age_at_visit_end:
           expr: '{phv00177958} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 16'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 16")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 16'''
+          value: FHS ORIGINAL EXAM 16
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177960} * 365'
         age_at_visit_end:
           expr: '{phv00177960} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 17'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 17")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 17'''
+          value: FHS ORIGINAL EXAM 17
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177962} * 365'
         age_at_visit_end:
           expr: '{phv00177962} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 18'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 18")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 18'''
+          value: FHS ORIGINAL EXAM 18
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177964} * 365'
         age_at_visit_end:
           expr: '{phv00177964} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 19'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 19")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 19'''
+          value: FHS ORIGINAL EXAM 19
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177966} * 365'
         age_at_visit_end:
           expr: '{phv00177966} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 20'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 20")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 20'''
+          value: FHS ORIGINAL EXAM 20
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177968} * 365'
         age_at_visit_end:
           expr: '{phv00177968} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 21'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 21")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 21'''
+          value: FHS ORIGINAL EXAM 21
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177970} * 365'
         age_at_visit_end:
           expr: '{phv00177970} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 22'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 22")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 22'''
+          value: FHS ORIGINAL EXAM 22
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177972} * 365'
         age_at_visit_end:
           expr: '{phv00177972} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 23'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 23")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 23'''
+          value: FHS ORIGINAL EXAM 23
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177974} * 365'
         age_at_visit_end:
           expr: '{phv00177974} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 24'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 24")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 24'''
+          value: FHS ORIGINAL EXAM 24
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177976} * 365'
         age_at_visit_end:
           expr: '{phv00177976} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 25'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 25")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 25'''
+          value: FHS ORIGINAL EXAM 25
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177978} * 365'
         age_at_visit_end:
           expr: '{phv00177978} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 26'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 26")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 26'''
+          value: FHS ORIGINAL EXAM 26
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177980} * 365'
         age_at_visit_end:
           expr: '{phv00177980} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 27'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 27")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 27'''
+          value: FHS ORIGINAL EXAM 27
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177982} * 365'
         age_at_visit_end:
           expr: '{phv00177982} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 28'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 28")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 28'''
+          value: FHS ORIGINAL EXAM 28
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00177984} * 365'
         age_at_visit_end:
           expr: '{phv00177984} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 29'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 29")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 29'''
+          value: FHS ORIGINAL EXAM 29
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00226999} * 365'
         age_at_visit_end:
           expr: '{phv00226999} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht005141.phv00254761
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': NON_HOSPITAL_INSTITUTION
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 30'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 30")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 30'''
+          value: FHS ORIGINAL EXAM 30
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00227002} * 365'
         age_at_visit_end:
           expr: '{phv00227002} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht005142.phv00255154
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': NON_HOSPITAL_INSTITUTION
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 31'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 31")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 31'''
+          value: FHS ORIGINAL EXAM 31
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00227005} * 365'
         age_at_visit_end:
           expr: '{phv00227005} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht006007.phv00274879
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': NON_HOSPITAL_INSTITUTION
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht003099
+      filter_rows: '{phv00177928} == 0'
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":" + case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 32'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00177926}) + ":FHS ORIGINAL EXAM 32")'
         name:
-          expr: 'case(({phv00177928} == 0, ''FHS ORIGINAL''), ({phv00177928} == 1, ''FHS OFFSPRING''), 
-            ({phv00177928} == 2, ''FHS NEW OFFSPRING SPOUSE''), ({phv00177928} == 3, ''FHS GENERATION 3''), 
-            ({phv00177928} == 7, ''FHS OMNI 1''), ({phv00177928} == 72, ''FHS OMNI 2''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 32'''
+          value: FHS ORIGINAL EXAM 32
         associated_participant:
-          populated_from: phv00177926
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00177926}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00227008} * 365'
         age_at_visit_end:
           expr: '{phv00227008} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+        # visit_category: commented out - cross-table populated_from not supported by pipeline
+        #   populated_from: pht006008.phv00275237
+        #   value_mappings:
+        #   '0': OUTPATIENT
+        #   '1': NON_HOSPITAL_INSTITUTION
+        #   '2': HOME
+        #   '3': NON_HOSPITAL_INSTITUTION
+        #   '.': UNKNOWN
 - class_derivations:
     Visit:
       populated_from: pht000395
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00056635}) + ":" + case(({phv00056607} == 1, ''FHS OFFSPRING SHHS''), ({phv00177928} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' BASELINE'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00056635}) + ":" + case(({phv00056607} == 1, ''FHS OFFSPRING SHHS''), ({phv00056607} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 1'')'
         name:
-          expr: 'case(({phv00056607} == 1, ''FHS OFFSPRING SHHS''), ({phv00177928} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' BASELINE'''
+          expr: 'case(({phv00056607} == 1, ''FHS OFFSPRING SHHS''), ({phv00056607} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 1'''
         associated_participant:
-          populated_from: phv00056635
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00056635}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00056587} * 365'
         age_at_visit_end:
           expr: '{phv00056587} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht000396
+      joins:
+        pht003099:
+          source_key: phv00056722
+          lookup_key: phv00177926
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00056722}) + ":" + case(({phv00056716} == 1, ''FHS OFFSPRING SHHS''), ({phv00056716} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' FIRST FOLLOW UP'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00056722}) + ":" + case(({phv00056716} == 1, ''FHS OFFSPRING SHHS''), ({phv00056716} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' INTERIM FOLLOW UP'')'
         name:
-          expr: 'case(({phv00056716} == 1, ''FHS OFFSPRING SHHS''), ({phv00056716} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' FIRST FOLLOW UP'''
+          expr: 'case(({phv00056716} == 1, ''FHS OFFSPRING SHHS''), ({phv00056716} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' INTERIM FOLLOW UP'''
         associated_participant:
-          populated_from: phv00056722
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00056722}) + ":FHS")'
         age_at_visit_start:
-          expr: '({phv00056587} * 365) + {phv00056720}'
+          expr: '({pht003099.phv00177930} * 365) + {phv00056720}'
         age_at_visit_end:
-          expr: '({phv00056587} * 365) + {phv00056720}'
+          expr: '({pht003099.phv00177930} * 365) + {phv00056720}'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
 - class_derivations:
     Visit:
       populated_from: pht000397
       slot_derivations:
         id:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00057982}) + ":" + case(({phv00057968} == 1, ''FHS OFFSPRING SHHS''), ({phv00057968} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' SECOND FOLLOW UP'')'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00057982}) + ":" + case(({phv00057968} == 1, ''FHS OFFSPRING SHHS''), ({phv00057968} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 2'')'
         name:
-          expr: 'case(({phv00057968} == 1, ''FHS OFFSPRING SHHS''), ({phv00057968} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' SECOND FOLLOW UP'''
+          expr: 'case(({phv00057968} == 1, ''FHS OFFSPRING SHHS''), ({phv00057968} == 7, ''FHS OMNI 1 SHHS''), (True, ''FHS UNKNOWN VISIT'')) + '' EXAM 2'''
         associated_participant:
-          populated_from: phv00057982
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00057982}) + ":FHS")'
         age_at_visit_start:
           expr: '{phv00056723} * 365'
         age_at_visit_end:
           expr: '{phv00056723} * 365'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+- class_derivations:
+    Visit:
+      populated_from: pht006018
+      slot_derivations:
+        id:
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00276803}) + ":" + case(({phv00276845} == ''0'', ''FHS ORIGINAL CHF''), ({phv00276845} == ''1'', ''FHS OFFSPRING CHF''), ({phv00276845} == ''2'', ''FHS NEW OFFSPRING SPOUSE CHF''), ({phv00276845} == ''3'', ''FHS GENERATION 3 CHF''), ({phv00276845} == ''7'', ''FHS OMNI 1 CHF''), ({phv00276845} == ''72'', ''FHS OMNI 2 CHF''), (True, ''FHS UNKNOWN VISIT'')))'
+        name:
+          expr: 'case(({phv00276845} == ''0'', ''FHS ORIGINAL CHF''), ({phv00276845} == ''1'', ''FHS OFFSPRING CHF''), ({phv00276845} == ''2'', ''FHS NEW OFFSPRING SPOUSE CHF''), ({phv00276845} == ''3'', ''FHS GENERATION 3 CHF''), ({phv00276845} == ''7'', ''FHS OMNI 1 CHF''), ({phv00276845} == ''72'', ''FHS OMNI 2 CHF''), (True, ''FHS UNKNOWN VISIT''))'
+        associated_participant:
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00276803}) + ":FHS")'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+- class_derivations:
+    Visit:
+      populated_from: pht000160
+      slot_derivations:
+        id:
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00023794}) + ":" + case(({phv00023789} == 4, ''FHS PSIP INITIAL 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), (True, ''FHS PSIP INITIAL, ORIGINAL/OFFSPRING'')))'
+        name:
+          expr: 'case(({phv00023789} == 4, ''FHS PSIP INITIAL 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), (True, ''FHS PSIP INITIAL, ORIGINAL/OFFSPRING''))'
+        associated_participant:
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00023794}) + ":FHS")'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT
+- class_derivations:
+    Visit:
+      populated_from: pht000172
+      slot_derivations:
+        id:
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00023901}) + ":" + case(({phv00023895} == 3 and {phv00023896} == 4, ''FHS PSIP RECURRENT STROKE 3, 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), ({phv00023895} == 3, ''FHS PSIP RECURRENT STROKE 3, ORIGINAL/OFFSPRING''), ({phv00023895} == 4 and {phv00023896} == 4, ''FHS PSIP RECURRENT STROKE 4, 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), ({phv00023895} == 4, ''FHS PSIP RECURRENT STROKE 4, ORIGINAL/OFFSPRING''), ({phv00023896} == 4, ''FHS PSIP RECURRENT 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), (True, ''FHS PSIP RECURRENT, ORIGINAL/OFFSPRING'')))'
+        name:
+          expr: 'case(({phv00023895} == 3 and {phv00023896} == 4, ''FHS PSIP RECURRENT STROKE 3, 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), ({phv00023895} == 3, ''FHS PSIP RECURRENT STROKE 3, ORIGINAL/OFFSPRING''), ({phv00023895} == 4 and {phv00023896} == 4, ''FHS PSIP RECURRENT STROKE 4, 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), ({phv00023895} == 4, ''FHS PSIP RECURRENT STROKE 4, ORIGINAL/OFFSPRING''), ({phv00023896} == 4, ''FHS PSIP RECURRENT 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), (True, ''FHS PSIP RECURRENT, ORIGINAL/OFFSPRING''))'
+        associated_participant:
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00023901}) + ":FHS")'
+        visit_provenance:
+          value: STUDY_RECORD
+        visit_category:
+          value: STUDY_SITE_VISIT

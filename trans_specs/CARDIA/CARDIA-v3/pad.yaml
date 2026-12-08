@@ -1,11 +1,12 @@
 - class_derivations:
     Condition:
       populated_from: pht001869
+      filter_rows: "str({phv00121269}) in ['1', '2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121257
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121257}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121257}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -14,17 +15,21 @@
             '1': ABSENT
             '2': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001869
+      filter_rows: "str({phv00121329}) in ['1', '2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121257
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121257}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121257}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -33,17 +38,21 @@
             '1': ABSENT
             '2': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001869
+      filter_rows: "str({phv00121330}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121257
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121257}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121257}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -51,17 +60,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001869
+      filter_rows: "str({phv00121331}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121257
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121257}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121257}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -69,17 +82,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001869
+      filter_rows: "str({phv00121332}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121257
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121257}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121257}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -87,17 +104,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001869
+      filter_rows: "str({phv00121333}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121257
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121257}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121257}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -105,17 +126,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001869
+      filter_rows: "str({phv00121335}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121257
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121257}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121257}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -123,17 +148,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001869
+      filter_rows: "str({phv00121337}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121257
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121257}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121257}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -141,17 +170,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: WORKING_DIAGNOSIS
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001870
+      filter_rows: "str({phv00121465}) in ['1', '2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121454
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121454}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA HOSPITALIZATIONS DIAGNOSIS
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121454}) + ":CARDIA HOSPITALIZATIONS DIAGNOSIS")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -160,17 +193,21 @@
             '1': ABSENT
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: HEALTH_RECORD
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001871
+      filter_rows: "str({phv00121485}) in ['1', '2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121473
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121473}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121473}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -179,36 +216,21 @@
             '1': ABSENT
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001871
+      filter_rows: "str({phv00121549}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121473
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121473}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
-        condition_concept:
-          value: MONDO:0005386
-        condition_status:
-          populated_from: phv00121485
-          value_mappings:
-            '1': ABSENT
-            '2': PRESENT
-        condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-        relationship_to_participant:
-          value: ONESELF
-- class_derivations:
-    Condition:
-      populated_from: pht001871
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00121473
-        associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121473}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -216,17 +238,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001871
+      filter_rows: "str({phv00121550}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121473
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121473}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121473}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -234,17 +260,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001871
+      filter_rows: "str({phv00121551}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121473
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121473}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121473}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -252,17 +282,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001871
+      filter_rows: "str({phv00121552}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121473
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121473}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121473}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -270,17 +304,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001871
+      filter_rows: "str({phv00121554}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121473
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121473}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121473}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -288,17 +326,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001871
+      filter_rows: "str({phv00121556}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121473
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121473}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121473}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -306,17 +348,21 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: WORKING_DIAGNOSIS
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001871
+      filter_rows: "str({phv00121559}) in ['2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00121473
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00121473}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA MEDICAL HISTORY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00121473}) + ":CARDIA MEDICAL HISTORY")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -324,19 +370,23 @@
           value_mappings:
             '2': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001761
+      filter_rows: "str({phv00118475}) in ['2', '1', '8']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00118426
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00118426}) + ":CARDIA")'
         age_at_condition_start:
-          expr: case((phv00118475 == 2, {phv00118476} * 365))
+          expr: case(({phv00118475} == 2, {phv00118476} * 365))
         associated_visit:
-          value: CARDIA YEAR 10
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00118426}) + ":CARDIA YEAR 10")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -346,19 +396,23 @@
             '1': ABSENT
             '8': UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001811
+      filter_rows: "str({phv00119856}) in ['2', '1', '8']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00119801
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00119801}) + ":CARDIA")'
         age_at_condition_start:
-          expr: case((phv00119856 == 2, {phv00119859} * 365))
+          expr: case(({phv00119856} == 2, {phv00119859} * 365))
         associated_visit:
-          value: CARDIA YEAR 15
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00119801}) + ":CARDIA YEAR 15")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -368,19 +422,23 @@
             '1': ABSENT
             '8': UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht001715
+      filter_rows: "str({phv00117001}) in ['2', '1', '8', 'M']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00116953
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00116953}) + ":CARDIA")'
         age_at_condition_start:
-          expr: case((phv00117001 == 2, {phv00117002} * 365))
+          expr: case(({phv00117001} == 2, {phv00117002} * 365))
         associated_visit:
-          value: CARDIA YEAR 15
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00116953}) + ":CARDIA YEAR 7")'
         condition_concept:
           value: MONDO:0005386
         condition_status:
@@ -389,7 +447,11 @@
             '2': PRESENT
             '1': ABSENT
             '8': UNKNOWN
+            'M': UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
         relationship_to_participant:
           value: ONESELF

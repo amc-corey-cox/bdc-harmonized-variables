@@ -1,42 +1,54 @@
 - class_derivations:
     DrugExposure:
       populated_from: pht008729
+      filter_rows: "str({phv00401107}) in ['No', 'Yes']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00401078
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00401078}) + ":JHS")'
         associated_visit:
-          value: JHS Exam 1
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00401078}) + ":JHS Exam 1")'
         drug_concept:
-          expr: case(({phv00401107} == 1, "RxCUI:C08"))
+          value: ATC:C08
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00401107
+          value_mappings:
+            'No': ABSENT
+            'Yes': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht008730
+      filter_rows: "str({phv00401299}) in ['No', 'Yes']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00401273
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00401273}) + ":JHS")'
         associated_visit:
-          value: JHS Exam 2
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00401273}) + ":JHS Exam 2")'
         drug_concept:
-          expr: case(({phv00401299} == 1, "RxCUI:C08"))
+          value: ATC:C08
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00401299
+          value_mappings:
+            'No': ABSENT
+            'Yes': PRESENT
 - class_derivations:
     DrugExposure:
       populated_from: pht008731
+      filter_rows: "str({phv00401400}) in ['No', 'Yes']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00401370
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00401370}) + ":JHS")'
         associated_visit:
-          value: JHS Exam 3
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00401370}) + ":JHS Exam 3")'
         drug_concept:
-          expr: case(({phv00401400} == 1, "RxCUI:C08"))
+          value: ATC:C08
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
-          range: string
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00401400
+          value_mappings:
+            'No': ABSENT
+            'Yes': PRESENT

@@ -1,132 +1,102 @@
 - class_derivations:
     MeasurementObservation:
-      populated_from: pht000990
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00077450
-        associated_visit:
-          value: WHI YEAR 3
-        # age_at_observation:
-          # expr: "{nan} * 365"
-        observation_type:
-          value: OBA:2040171
-        value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht000990
-                slot_derivations:
-                  value_decimal:
-                    populated_from: phv00077490
-                  unit:
-                    value: "h"
-- class_derivations:
-    MeasurementObservation:
       populated_from: pht006214
       slot_derivations:
         associated_participant:
-          populated_from: phv00282977
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00282977}) + ":WHI")'
         associated_visit:
-          value: WHI LQ 155
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00282977}) + ":WHI LQ 155")'
         # age_at_observation:
           # expr: "{nan} * 365"
         observation_type:
           value: OBA:2040171
+        method_type:
+          value: "questionnaire"
+        # Encoded answer, not hours: codes 2-5 are single hours (6-9). Codes 1 "5 or less"
+        # and 6 "10 or more" are bounds: 5 and 10 with operator <= and >=; no unit without a value.
         value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht006214
-                slot_derivations:
-                  value_decimal:
-                    populated_from: phv00283093
-                  unit:
-                    value: "h"
-- class_derivations:
-    MeasurementObservation:
-      populated_from: pht000993
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00077907
-        associated_visit:
-          value: WHI YEAR 6
-        # age_at_observation:
-          # expr: "{nan} * 365"
-        observation_type:
-          value: OBA:2040171
-        value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht000993
-                slot_derivations:
-                  value_decimal:
-                    populated_from: phv00077943
-                  unit:
-                    value: "h"
-- class_derivations:
-    MeasurementObservation:
-      populated_from: pht001010
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00079332
-        associated_visit:
-          value: WHI OS 42
-        # age_at_observation:
-          # expr: "{nan} * 365"
-        observation_type:
-          value: OBA:2040171
-        value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht001010
-                slot_derivations:
-                  value_decimal:
-                    populated_from: phv00079391
-                  unit:
-                    value: "h"
+          class_derivations:
+          - Quantity:
+              populated_from: pht006214
+              slot_derivations:
+                value_decimal:
+                  populated_from: phv00283093
+                  value_mappings:
+                    '1': 5
+                    '2': 6
+                    '3': 7
+                    '4': 8
+                    '5': 9
+                    '6': 10
+                operator:
+                  expr: "case((str({phv00283093}) == '1', 'LESS_THAN_OR_EQUAL_TO'), (str({phv00283093}) == '6', 'GREATER_THAN_OR_EQUAL_TO'))"
+                unit:
+                  expr: "case((str({phv00283093}) in ['1', '2', '3', '4', '5', '6'], 'h'))"
 - class_derivations:
     MeasurementObservation:
       populated_from: pht001006
       slot_derivations:
         associated_participant:
-          populated_from: phv00079085
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00079085}) + ":WHI")'
         associated_visit:
-          value: WHI DL 38
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00079085}) + ":WHI SCREENING")'
         # age_at_observation:
           # expr: "{nan} * 365"
         observation_type:
           value: OBA:2040171
+        method_type:
+          value: "questionnaire"
+        # Encoded answer, not hours: codes 2-5 are single hours (6-9). Codes 1 "5 or less"
+        # and 6 "10 or more" are bounds: 5 and 10 with operator <= and >=; no unit without a value.
         value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht001006
-                slot_derivations:
-                  value_decimal:
-                    populated_from: phv00079193
-                  unit:
-                    value: "h"
+          class_derivations:
+          - Quantity:
+              populated_from: pht001006
+              slot_derivations:
+                value_decimal:
+                  populated_from: phv00079193
+                  value_mappings:
+                    '1': 5
+                    '2': 6
+                    '3': 7
+                    '4': 8
+                    '5': 9
+                    '6': 10
+                operator:
+                  expr: "case((str({phv00079193}) == '1', 'LESS_THAN_OR_EQUAL_TO'), (str({phv00079193}) == '6', 'GREATER_THAN_OR_EQUAL_TO'))"
+                unit:
+                  expr: "case((str({phv00079193}) in ['1', '2', '3', '4', '5', '6'], 'h'))"
 - class_derivations:
     MeasurementObservation:
       populated_from: pht001005
       slot_derivations:
         associated_participant:
-          populated_from: phv00078867
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00078867}) + ":WHI")'
         associated_visit:
-          value: WHI TF 37
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00078867}) + ":WHI SCREENING")'
         # age_at_observation:
           # expr: "{nan} * 365"
         observation_type:
           value: OBA:2040171
+        method_type:
+          value: "questionnaire"
+        # Encoded answer, not hours: codes 2-5 are single hours (6-9). Codes 1 "5 or less"
+        # and 6 "10 or more" are bounds: 5 and 10 with operator <= and >=; no unit without a value.
         value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht001005
-                slot_derivations:
-                  value_decimal:
-                    populated_from: phv00079041
-                  unit:
-                    value: "h"
+          class_derivations:
+          - Quantity:
+              populated_from: pht001005
+              slot_derivations:
+                value_decimal:
+                  populated_from: phv00079041
+                  value_mappings:
+                    '1': 5
+                    '2': 6
+                    '3': 7
+                    '4': 8
+                    '5': 9
+                    '6': 10
+                operator:
+                  expr: "case((str({phv00079041}) == '1', 'LESS_THAN_OR_EQUAL_TO'), (str({phv00079041}) == '6', 'GREATER_THAN_OR_EQUAL_TO'))"
+                unit:
+                  expr: "case((str({phv00079041}) in ['1', '2', '3', '4', '5', '6'], 'h'))"

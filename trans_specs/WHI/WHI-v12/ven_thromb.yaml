@@ -1,45 +1,54 @@
 - class_derivations:
     Condition:
       populated_from: pht000998
+      filter_rows: "str({phv00078472}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00078435
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00078435}) + ":WHI")'
         associated_visit:
-          value: WHI ELIGIBILITY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00078435}) + ":WHI SCREENING")'
         condition_concept:
           value: HP:0002625
         condition_status:
-          expr: case(({phv00078472} == 0, "ABSENT"), ({phv00078473} == 0, "HISTORICAL"),
-            (True, "PRESENT"))
+          expr: 'case(({phv00078472} == 0, "ABSENT"), ({phv00078472} == 1 and {phv00078473} == 1, "PRESENT"), ({phv00078472} == 1, "HISTORICAL"))'
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht000998
+      filter_rows: "str({phv00078475}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00078435
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00078435}) + ":WHI")'
         associated_visit:
-          value: WHI ELIGIBILITY
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00078435}) + ":WHI SCREENING")'
         condition_concept:
           value: MONDO:0005279
         condition_status:
-          expr: case(({phv00078475} == 0, "ABSENT"), ({phv00078476} == 0, "HISTORICAL"),
-            (True, "PRESENT"))
+          expr: 'case(({phv00078475} == 0, "ABSENT"), ({phv00078475} == 1 and {phv00078476} == 1, "PRESENT"), ({phv00078475} == 1, "HISTORICAL"))'
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht002769
+      filter_rows: "str({phv00170567}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00170566
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00170566
-        associated_visit:
-          value: WHI CAD
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00170566}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00170567} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00170568}))'
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -48,17 +57,22 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht002769
+      filter_rows: "str({phv00170569}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00170566
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00170566
-        associated_visit:
-          value: WHI CAD
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00170566}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00170569} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00170570}))'
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -67,17 +81,22 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht002770
+      filter_rows: "str({phv00170649}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00170648
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00170648
-        associated_visit:
-          value: WHI CTOS
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00170648}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00170649} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00170650}))'
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -86,17 +105,22 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht002770
+      filter_rows: "str({phv00170651}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00170648
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00170648
-        associated_visit:
-          value: WHI CTOS
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00170648}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00170651} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00170652}))'
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -105,17 +129,22 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003402
+      filter_rows: "str({phv00192501}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00192476
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00192476
-        associated_visit:
-          value: WHI CAD
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00192476}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00192501} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00192502}))'
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -124,17 +153,24 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003407
+      filter_rows: "str({phv00193178}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193141
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193141
-        associated_visit:
-          value: WHI OUTCOMES - CLINICAL TRIALS + OBSERVATIONAL STUDY ADJUDICATED
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193141}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00193178} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00193179}))'
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -143,17 +179,19 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "adjudicated event"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193554}) in ['1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -161,17 +199,17 @@
           value_mappings:
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193555}) in ['1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -179,17 +217,17 @@
           value_mappings:
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193557}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -198,17 +236,17 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193558}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -217,17 +255,17 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193559}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -236,17 +274,17 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193560}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -255,35 +293,36 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193561}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: HP:0002625
         condition_status:
           populated_from: phv00193561
           value_mappings:
             '0': ABSENT
+            '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193565}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -292,17 +331,17 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193566}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -311,17 +350,17 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193567}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -330,17 +369,17 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193568}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -349,17 +388,17 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003410
+      filter_rows: "str({phv00193569}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00193552
-        associated_visit:
-          value: WHI DVTPE
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193552}) + ":WHI")'
+        # excluded: age_at_condition_start -- pht003410 (WHI Form 121/126/132 outcome table) has no day variable; timing of the form is not documented (#799)
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -368,17 +407,22 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003414
+      filter_rows: "str({phv00202394}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193686
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193686
-        associated_visit:
-          value: WHI EXTENSION STUDY 2 SRC
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193686}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00202394} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00202395}))'
         condition_concept:
           value: HP:0002625
         condition_status:
@@ -387,17 +431,24 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003414
+      filter_rows: "str({phv00193691}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193686
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193686
-        associated_visit:
-          value: WHI EXTENSION STUDY 2 SRC
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193686}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00193691} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00193692}))'
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -406,17 +457,24 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003414
+      filter_rows: "str({phv00193693}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193686
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193686
-        associated_visit:
-          value: WHI EXTENSION STUDY 2 SRC
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193686}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00193693} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00193694}))'
         condition_concept:
           value: MONDO:0005279
         condition_status:
@@ -425,17 +483,24 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003414
+      filter_rows: "str({phv00193695}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193686
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193686
-        associated_visit:
-          value: WHI EXTENSION STUDY 2 SRC
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193686}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00193695} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00193696}))'
         condition_concept:
           value: MONDO:0005399
         condition_status:
@@ -444,17 +509,24 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003414
+      filter_rows: "str({phv00193697}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193686
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193686
-        associated_visit:
-          value: WHI EXTENSION STUDY 2 SRC
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193686}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00193697} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00193698}))'
         condition_concept:
           value: MONDO:0005399
         condition_status:
@@ -463,63 +535,89 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht006223
+      filter_rows: "str({phv00283512}) in ['1']"
+      joins:
+        pht000998:
+          source_key: phv00283451
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00283451
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00283451}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00283512} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00283452}))'
         associated_visit:
-          value: WHI UNC HEART FAILURE DETAILS
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00283451}) + ":WHI UNC HEART FAILURE DETAILS")'
         condition_concept:
           value: MONDO:0005279
         condition_status:
           populated_from: phv00283512
           value_mappings:
-            '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "hospital record abstraction"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht006223
+      filter_rows: "str({phv00283701}) in ['1']"
+      joins:
+        pht000998:
+          source_key: phv00283451
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00283451
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00283451}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00283701} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00283452}))'
         associated_visit:
-          value: WHI UNC HEART FAILURE DETAILS
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00283451}) + ":WHI UNC HEART FAILURE DETAILS")'
         condition_concept:
           value: HP:0002625
         condition_status:
           populated_from: phv00283701
           value_mappings:
-            '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "hospital record abstraction"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht006223
+      filter_rows: "str({phv00283703}) in ['1']"
+      joins:
+        pht000998:
+          source_key: phv00283451
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00283451
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00283451}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00283703} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00283452}))'
         associated_visit:
-          value: WHI UNC HEART FAILURE DETAILS
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00283451}) + ":WHI UNC HEART FAILURE DETAILS")'
         condition_concept:
           value: MONDO:0005279
         condition_status:
           populated_from: phv00283703
           value_mappings:
-            '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "hospital record abstraction"
         relationship_to_participant:
           value: ONESELF

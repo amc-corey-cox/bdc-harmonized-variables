@@ -1,15 +1,15 @@
 - class_derivations:
-    Observation:
+    MeasurementObservation:
       populated_from: pht001003
       slot_derivations:
         associated_participant:
-          populated_from: phv00078772
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00078772}) + ":WHI")'
         associated_visit:
-          value: WHI PH 34
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00078772}) + ":WHI SCREENING")'
         observation_type:
           value: OMOP:4282779
-          range: string
+        method_type:
+          value: "questionnaire"
         value_enum:
           populated_from: phv00078825
           value_mappings:

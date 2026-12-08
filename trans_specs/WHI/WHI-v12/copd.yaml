@@ -1,11 +1,16 @@
 - class_derivations:
     Condition:
       populated_from: pht003413
+      filter_rows: "str({phv00193631}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193628
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193628
-        associated_visit:
-          value: WHI EXTENSION STUDY 2 MRC
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193628}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00193631} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00193632}))'
         condition_concept:
           value: MONDO:0005002
         condition_status:
@@ -14,36 +19,24 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-        relationship_to_participant:
-          value: ONESELF
-- class_derivations:
-    Condition:
-      populated_from: pht003413
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00193628
-        associated_visit:
-          value: WHI EXTENSION STUDY 2 MRC
-        condition_concept:
-          value: MONDO:0005002
-        condition_status:
-          populated_from: phv00193632
-        condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht003414
+      filter_rows: "str({phv00193741}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193686
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193686
-        associated_visit:
-          value: WHI EXTENSION STUDY 2 SRC
-        # age_at_condition_start:
-        #  expr: case(({phv00193741} == 1, age_at_enrollment + {phv00193742}))
-        #  #need to figure out how to get age at enrollment and then update
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193686}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00193741} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00193742}))'
         condition_concept:
           value: MONDO:0005002
         condition_status:
@@ -52,25 +45,35 @@
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
 - class_derivations:
     Condition:
       populated_from: pht006223
+      filter_rows: "str({phv00283510}) in ['1']"
+      joins:
+        pht000998:
+          source_key: phv00283451
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00283510
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00283451}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00283510} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00283452}))'
         associated_visit:
-          value: WHI UNC HEART FAILURE DETAILS
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00283451}) + ":WHI UNC HEART FAILURE DETAILS")'
         condition_concept:
           value: MONDO:0005002
         condition_status:
           populated_from: phv00283510
           value_mappings:
-            '0': ABSENT
             '1': HISTORICAL
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: "hospital record abstraction"
         relationship_to_participant:
           value: ONESELF

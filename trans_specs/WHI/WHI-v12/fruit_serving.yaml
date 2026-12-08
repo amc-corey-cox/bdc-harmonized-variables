@@ -3,67 +3,40 @@
       populated_from: pht001517
       slot_derivations:
         associated_participant:
-          populated_from: phv00111654
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00111654}) + ":WHI")'
         associated_visit:
-          value: WHI FG 60 1
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00111654}) + ":WHI SCREENING")'
         observation_type:
           value: OMOP:21493059
-          range: string
+        method_type:
+          value: "questionnaire"
         value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht001517
-                slot_derivations:
-                  value_decimal:
-                    expr: '{phv00111870} * 7'
-                  unit:
-                    value: '{#}/wk'
-                    range: string
+          class_derivations:
+          - Quantity:
+              populated_from: pht001517
+              slot_derivations:
+                value_decimal:
+                  expr: '{phv00111870} * 7'
+                unit:
+                  value: '{#}/wk'
 - class_derivations:
     MeasurementObservation:
       populated_from: pht002125
       slot_derivations:
         associated_participant:
-          populated_from: phv00156379
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00156379}) + ":WHI")'
         associated_visit:
-          value: WHI FG 60 2
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00156379}) + ":WHI YEAR 3")'
         observation_type:
           value: OMOP:21493059
-          range: string
+        method_type:
+          value: "questionnaire"
         value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht002125
-                slot_derivations:
-                  value_decimal:
-                    expr: '{phv00156402} * 7'
-                  unit:
-                    value: '{#}/wk'
-                    range: string
-- class_derivations:
-    MeasurementObservation:
-      populated_from: pht006218
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00283348
-        associated_visit:
-          value: WHI BASELINE
-          range: string
-        observation_type:
-          value: OMOP:21493059
-          range: string
-        value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht006218
-                slot_derivations:
-                  value_decimal:
-                    expr: '{phv00283389} * 7'
-                  unit:
-                    value: '{#}/wk'
-                    range: string
+          class_derivations:
+          - Quantity:
+              populated_from: pht002125
+              slot_derivations:
+                value_decimal:
+                  expr: '{phv00156402} * 7'
+                unit:
+                  value: '{#}/wk'

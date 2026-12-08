@@ -1,12 +1,18 @@
 - class_derivations:
     DrugExposure:
       populated_from: pht001759
+      filter_rows: "str({phv00118386}) in ['1', '2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00118359
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00118359}) + ":CARDIA")'
         associated_visit:
-          value: CARDIA YEAR 10
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00118359}) + ":CARDIA YEAR 10")'
         drug_concept:
-          expr: case(({phv00118386} == 2, 'RxCUI:D007328'))
+          value: ATC:A10
         exposure_provenance:
-          value: PATIENT SELF-REPORTED MEDICATION
+          value: PATIENT_SELF_REPORTED_MEDICATION
+        exposure_status:
+          populated_from: phv00118386
+          value_mappings:
+            '1': ABSENT
+            '2': PRESENT

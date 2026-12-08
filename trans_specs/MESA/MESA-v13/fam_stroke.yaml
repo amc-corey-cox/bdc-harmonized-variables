@@ -1,15 +1,14 @@
 - class_derivations:
     Condition:
       populated_from: pht001116
+      filter_rows: "str({phv00085314}) in ['0', '1', '9']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00084441
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00084441}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 1
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00084441}) + ":MESA CLASSIC EXAM 1")'
         condition_concept:
-          value: HP:0001297
-          range: string
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00085314
           value_mappings:
@@ -17,58 +16,57 @@
             '1': PRESENT
             '9': UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT
         relationship_to_participant:
           value: OMOP:4029630
-          range: string
+        # associated_evidence:
+        #   value: "self-report questionnaire"
+        #   range: string
 - class_derivations:
     Condition:
       populated_from: pht001116
+      filter_rows: "str({phv00085316}) in ['0', '1', '9']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00084441
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00084441}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 1
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00084441}) + ":MESA CLASSIC EXAM 1")'
         condition_concept:
-          value: HP:0001297
-          range: string
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00085316
           value_mappings:
             '0': ABSENT
             '1': PRESENT
             '9': UNKNOWN
-            '8': None
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT
         relationship_to_participant:
           value: OMOP:4218412
-          range: string
+        # associated_evidence:
+        #   value: "self-report questionnaire"
+        #   range: string
 - class_derivations:
     Condition:
       populated_from: pht001116
+      filter_rows: "str({phv00085319}) in ['0', '1', '9']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00084441
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00084441}) + ":MESA")'
         associated_visit:
-          value: MESA CLASSIC EXAM 1
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00084441}) + ":MESA CLASSIC EXAM 1")'
         condition_concept:
-          value: HP:0001297
-          range: string
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00085319
           value_mappings:
             '0': ABSENT
             '1': PRESENT
             '9': UNKNOWN
-            '8': None
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT
         relationship_to_participant:
           value: OMOP:4326600
-          range: string
+        # associated_evidence:
+        #   value: "self-report questionnaire"
+        #   range: string

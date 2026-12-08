@@ -1,0 +1,12 @@
+- class_derivations:
+    Participant:
+      populated_from: pht010057
+      slot_derivations:
+        id:
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00429048}) + ":LTRC")'
+        identity:
+          expr: 'str({phv00429048})'
+        member_of_research_study:
+          value: phs001662
+        associated_person:
+          expr: 'uuid5("https://w3id.org/bdchm/Person", str({dbGaP_Subject_ID}))'

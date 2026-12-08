@@ -1,51 +1,41 @@
 """Validate all trans-spec YAML files against the linkml-map transformer model."""
 
 import sys
+import warnings
 from pathlib import Path
 
 import yaml
-from linkml_map.datamodel.transformer_model import TransformationSpecification
-from linkml_runtime.processing.referencevalidator import ReferenceValidator
-from linkml_runtime.utils.introspection import package_schemaview
+from linkml_map.validator import validate_spec
 
 # Known issues to be fixed by curation team. These files are excluded from
 # validation failures so CI stays green while issues are tracked separately.
 # Remove entries as they are fixed.
-KNOWN_ISSUES = {
-    "trans_specs/FHS/FHS-v35/il18.yaml": "empty file (entirely commented out)",
-    "trans_specs/FHS/FHS-v35/pr_qrs_qt.yaml": "nested MeasurementObservation not permitted in schema",
-}
+KNOWN_ISSUES: dict[str, str] = {}
 
 
-def make_normalizer() -> ReferenceValidator:
-    normalizer = ReferenceValidator(
-        package_schemaview("linkml_map.datamodel.transformer_model")
-    )
-    normalizer.expand_all = True
-    return normalizer
-
-
-def validate_block(
-    block: dict, normalizer: ReferenceValidator, block_index: int
-) -> list[str]:
-    errors = []
-    try:
-        normalized = normalizer.normalize(block)
-        TransformationSpecification(**normalized)
-    except Exception as e:
-        errors.append(f"  block {block_index}: {e}")
-    return errors
+def validate_block(block: dict, block_index: int) -> list[str]:
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        errors = list(validate_spec(block))
+    # Gate on the deprecated slot-level `object_derivations` construct (RTIInternational/NHLBI-BDC-DMC-HV#636):
+    # migrate any new occurrence to list-based `class_derivations`. This keeps
+    # the gate from going blind to reintroductions of the deprecated form.
+    if any("object_derivations" in str(w.message) for w in caught):
+        errors.append(
+            "uses deprecated 'object_derivations'; migrate to list-based "
+            "'class_derivations' (see RTIInternational/NHLBI-BDC-DMC-HV#636)"
+        )
+    return [f"  block {block_index}: {e}" for e in errors]
 
 
 def main() -> int:
-    spec_dir = Path("trans_specs")
-    yaml_files = sorted(spec_dir.rglob("*.yaml"))
+    base_dir = Path("trans_specs")
+    yaml_files = sorted(base_dir.rglob("*.yaml"))
 
     if not yaml_files:
-        print(f"No YAML files found under {spec_dir}")
+        print(f"No YAML files found under {base_dir}")
         return 1
 
-    normalizer = make_normalizer()
     total_files = 0
     total_blocks = 0
     failed_files = []
@@ -53,14 +43,18 @@ def main() -> int:
 
     for file_path in yaml_files:
         total_files += 1
-        rel_path = str(file_path)
+        rel_path = file_path.as_posix()
 
         if rel_path in KNOWN_ISSUES:
             skipped_files.append((file_path, KNOWN_ISSUES[rel_path]))
             continue
 
-        with file_path.open() as f:
-            data = yaml.safe_load(f)
+        try:
+            with file_path.open(encoding="utf-8") as f:
+                data = yaml.safe_load(f)
+        except (OSError, yaml.YAMLError) as e:
+            failed_files.append((file_path, [f"  failed to read/parse YAML: {e}"]))
+            continue
 
         if data is None:
             failed_files.append((file_path, ["  empty file"]))
@@ -71,7 +65,7 @@ def main() -> int:
 
         for i, block in enumerate(blocks):
             total_blocks += 1
-            file_errors.extend(validate_block(block, normalizer, i))
+            file_errors.extend(validate_block(block, i))
 
         if file_errors:
             failed_files.append((file_path, file_errors))

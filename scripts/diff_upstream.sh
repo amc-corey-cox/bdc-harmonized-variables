@@ -14,11 +14,12 @@ declare -A COHORT_MAP=(
     ["ARIC/ARIC-v8"]="ARIC-ingest"
     ["CARDIA/CARDIA-v3"]="CARDIA-ingest"
     ["CHS/CHS-v7"]="CHS-ingest"
-    ["COPDGene/COPDGene-v6"]="COPDGene-ingest"
+    ["COPDGene/COPDGene-v7"]="COPDGene-ingest"
     ["FHS/FHS-v35"]="FHS-ingest"
     ["HCHS/HCHS-v2"]="HCHS-ingest"
     ["JHS/JHS-v7"]="JHS-ingest"
     ["MESA/MESA-v13"]="MESA-ingest"
+    ["SPIROMICS/SPIROMICS-v1"]="SPIROMICS-ingest"
     ["WHI/WHI-v12"]="WHI-ingest"
 )
 

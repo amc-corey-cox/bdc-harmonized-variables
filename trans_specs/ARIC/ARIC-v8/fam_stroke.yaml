@@ -1,13 +1,14 @@
 - class_derivations:
     Condition:
       populated_from: pht004090
+      filter_rows: "str({phv00206548}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00206582
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00206582}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 2
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00206582}) + ":ARIC EXAM 2")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00206548
           value_mappings:
@@ -15,19 +16,22 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4053608
 - class_derivations:
     Condition:
       populated_from: pht004090
+      filter_rows: "str({phv00206556}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00206582
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00206582}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 2
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00206582}) + ":ARIC EXAM 2")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00206556
           value_mappings:
@@ -35,19 +39,22 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4053608
 - class_derivations:
     Condition:
       populated_from: pht004090
+      filter_rows: "str({phv00206564}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00206582
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00206582}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 2
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00206582}) + ":ARIC EXAM 2")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00206564
           value_mappings:
@@ -55,19 +62,22 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4053608
 - class_derivations:
     Condition:
       populated_from: pht004090
+      filter_rows: "str({phv00206572}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00206582
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00206582}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 2
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00206582}) + ":ARIC EXAM 2")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00206572
           value_mappings:
@@ -75,19 +85,22 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4053608
 - class_derivations:
     Condition:
       populated_from: pht004090
+      filter_rows: "str({phv00206580}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00206582
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00206582}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 2
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00206582}) + ":ARIC EXAM 2")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00206580
           value_mappings:
@@ -95,19 +108,22 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4053608
 - class_derivations:
     Condition:
       populated_from: pht004111
+      filter_rows: "str({phv00207326}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00207407
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00207407}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 1
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00207407}) + ":ARIC EXAM 1")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00207326
           value_mappings:
@@ -115,19 +131,22 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4277283
 - class_derivations:
     Condition:
       populated_from: pht004111
+      filter_rows: "str({phv00207337}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00207407
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00207407}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 1
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00207407}) + ":ARIC EXAM 1")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00207337
           value_mappings:
@@ -135,19 +154,22 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4277283
 - class_derivations:
     Condition:
       populated_from: pht004111
+      filter_rows: "str({phv00207350}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00207407
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00207407}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 1
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00207407}) + ":ARIC EXAM 1")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00207350
           value_mappings:
@@ -155,19 +177,22 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4321888
 - class_derivations:
     Condition:
       populated_from: pht004111
+      filter_rows: "str({phv00207361}) in ['N', 'Y', 'U']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00207407
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00207407}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 1
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00207407}) + ":ARIC EXAM 1")'
         condition_concept:
-          value: HP:0001297
+          value: MONDO:0005098
         condition_status:
           populated_from: phv00207361
           value_mappings:
@@ -175,6 +200,8 @@
             Y: PRESENT
             U: UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
+          value: PATIENT_SELF_REPORT
+        # associated_evidence:
+        #   value: self-report questionnaire
         relationship_to_participant:
           value: OMOP:4321888

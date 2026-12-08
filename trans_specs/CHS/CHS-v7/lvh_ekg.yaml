@@ -1,299 +1,249 @@
 - class_derivations:
     Condition:
-      populated_from: pht001451
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00099663
-        associated_visit:
-          value: CHS BASELINE 2
-          range: string
-        condition_concept:
-          value: HP:0001712
-          range: string
-        condition_status:
-          populated_from: phv00100067
-          value_mappings:
-            '0': ABSENT
-            '1': PRESENT
-        condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
       populated_from: pht001452
+      filter_rows: "str({phv00100455}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00100285
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00100285}) + ":CHS")'
         associated_visit:
-          value: CHS BASELINE BOTH
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00100285}) + ":CHS BASELINE BOTH")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00100455
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001474
+      filter_rows: "str({phv00101981}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00101324
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00101324}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 10
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00101324}) + ":CHS YEAR 10")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00101981
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001475
+      filter_rows: "str({phv00102606}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00102174
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00102174}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 11
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00102174}) + ":CHS YEAR 11")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00102606
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001488
+      filter_rows: "str({phv00104338}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00103781
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00103781}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 3
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00103781}) + ":CHS YEAR 3")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00104338
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001489
+      filter_rows: "str({phv00104992}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00104468
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00104468}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 4
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00104468}) + ":CHS YEAR 4")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00104992
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
-      populated_from: pht001490
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00105099
-        associated_visit:
-          value: CHS YEAR 5 NEW
-          range: string
-        condition_concept:
-          value: HP:0001712
-          range: string
-        condition_status:
-          populated_from: phv00106359
-          value_mappings:
-            '0': ABSENT
-            '1': PRESENT
-        condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001491
+      filter_rows: "str({phv00107298}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00106520
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00106520}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 5 OLD
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00106520}) + ":CHS YEAR 5 OLD")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00107298
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001492
+      filter_rows: "str({phv00108174}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00107443
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00107443}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 6
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00107443}) + ":CHS YEAR 6")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00108174
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001493
+      filter_rows: "str({phv00108796}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00108303
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00108303}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 7
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00108303}) + ":CHS YEAR 7")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00108796
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001494
+      filter_rows: "str({phv00109326}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00109056
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00109056}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 8
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00109056}) + ":CHS YEAR 8")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00109326
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
 - class_derivations:
     Condition:
       populated_from: pht001495
+      filter_rows: "str({phv00109874}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00109768
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00109768}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 9
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00109768}) + ":CHS YEAR 9")'
         condition_concept:
           value: HP:0001712
-          range: string
         condition_status:
           populated_from: phv00109874
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: STUDY_RECORD
         relationship_to_participant:
           value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
-      populated_from: pht003697
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00197325
-        associated_visit:
-          value: CHS SHHS 1
-          range: string
-        condition_concept:
-          value: HP:0001712
-          range: string
-        condition_status:
-          populated_from: phv00197326
-          value_mappings:
-            '0': ABSENT
-            '1': PRESENT
-        condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string
+        associated_evidence:
+          value: "Electrocardiogram"
+# DISABLED: pht003697 (SHHS1_ecg) is absent from consent groups that don't include
+# SHHS ancillary data (e.g. c3 DS-CVD-MDS). linkml-map 0.5.3rc3 crashes on missing
+# source tables instead of producing empty output (regression from 0.4.0 behavior).
+# c2/c4 work correctly. Re-enable when upstream graceful-missing-table handling is fixed.
+# - class_derivations:
+#     Condition:
+#       populated_from: pht003697
+#       slot_derivations:
+#         associated_participant:
+#           expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00197325}) + ":CHS")'
+#         associated_visit:
+#           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00197325}) + ":CHS SHHS 1")'
+#         condition_concept:
+#           value: HP:0001712
+#           range: string
+#         condition_status:
+#           populated_from: phv00197326
+#           value_mappings:
+#             '0': ABSENT
+#             '1': PRESENT
+#         condition_provenance:
+#           value: CLINICAL_DIAGNOSIS
+#           range: string
+#         relationship_to_participant:
+#           value: ONESELF
+#           range: string
+#         associated_evidence:
+#           value: "Electrocardiogram"
+#           range: string

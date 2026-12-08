@@ -3,42 +3,42 @@
       populated_from: pht000160
       slot_derivations:
         associated_participant:
-          populated_from: phv00023794
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00023794}) + ":FHS")'
         associated_visit:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00023794}) + ":FHS PSIP ORIGINAL, OFFSPRING")'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00023794}) + ":" + case(({phv00023789} == 4, ''FHS PSIP INITIAL 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), (True, ''FHS PSIP INITIAL, ORIGINAL/OFFSPRING'')))'
+        age_at_observation:
+          expr: 'case(({phv00023789} == 1, ({pht003099.phv00177930} * 365) + {phv00023793}))'
         observation_type:
           value: OMOP:36303297
-          range: string
         value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht000160
-                slot_derivations:
-                  value_integer:
-                    populated_from: phv00023792
-                  unit:
-                    value: '{score}'
-                    range: string
+          class_derivations:
+          - Quantity:
+              populated_from: pht000160
+              slot_derivations:
+                value_integer:
+                  populated_from: phv00023792
+                  missing_values: ['.']
+                unit:
+                  value: '{score}'
 - class_derivations:
     MeasurementObservation:
       populated_from: pht000172
       slot_derivations:
         associated_participant:
-          populated_from: phv00023901
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00023901}) + ":FHS")'
         associated_visit:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00023901}) + ":FHS PSIP ORIGINAL, OFFSPRING")'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00023901}) + ":" + case(({phv00023895} == 3 and {phv00023896} == 4, ''FHS PSIP RECURRENT STROKE 3, 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), ({phv00023895} == 3, ''FHS PSIP RECURRENT STROKE 3, ORIGINAL/OFFSPRING''), ({phv00023895} == 4 and {phv00023896} == 4, ''FHS PSIP RECURRENT STROKE 4, 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), ({phv00023895} == 4, ''FHS PSIP RECURRENT STROKE 4, ORIGINAL/OFFSPRING''), ({phv00023896} == 4, ''FHS PSIP RECURRENT 6 MONTHS POST STROKE, ORIGINAL/OFFSPRING''), (True, ''FHS PSIP RECURRENT, ORIGINAL/OFFSPRING'')))'
+        age_at_observation:
+          expr: 'case(({phv00023896} == 1, ({pht003099.phv00177930} * 365) + {phv00023900}))'
         observation_type:
           value: OMOP:36303297
-          range: string
         value_quantity:
-          object_derivations:
-          - class_derivations:
-              Quantity:
-                populated_from: pht000172
-                slot_derivations:
-                  value_integer:
-                    populated_from: phv00023899
-                  unit:
-                    value: '{score}'
-                    range: string
+          class_derivations:
+          - Quantity:
+              populated_from: pht000172
+              slot_derivations:
+                value_integer:
+                  populated_from: phv00023899
+                  missing_values: ['.']
+                unit:
+                  value: '{score}'

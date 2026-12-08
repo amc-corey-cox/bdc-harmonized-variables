@@ -1,70 +1,95 @@
 - class_derivations:
     Procedure:
       populated_from: pht001450
+      filter_rows: "str({phv00099038}) in ['1', '0']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00098771
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00098771}) + ":CHS")'
         associated_visit:
-          value: CHS BASELINE 2
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00098771}) + ":CHS BASELINE 2")'
         procedure_concept:
-          expr: 'case(({phv00099038} == 1, "OMOP:4184832"))'
+          value: OMOP:4184832
+        procedure_status:
+          populated_from: phv00099038
+          value_mappings:
+            '1': PRESENT
+            '0': ABSENT
         procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT
 - class_derivations:
     Procedure:
       populated_from: pht001452
+      filter_rows: "str({phv00100322}) in ['1', '0']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00100285
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00100285}) + ":CHS")'
         associated_visit:
-          value: CHS BASELINE BOTH
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00100285}) + ":CHS BASELINE BOTH")'
         procedure_concept:
-          expr: 'case(({phv00100322} == 1, "OMOP:4184832"))'
+          value: OMOP:4184832
+        procedure_status:
+          populated_from: phv00100322
+          value_mappings:
+            '1': PRESENT
+            '0': ABSENT
         procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT
 - class_derivations:
     Procedure:
       populated_from: pht001464
+      filter_rows: "str({phv00100782}) in ['1', '0']"
+      joins:
+        pht001452:
+          source_key: phv00100773
+          lookup_key: phv00100285
       slot_derivations:
         associated_participant:
-          populated_from: phv00100773
-        associated_visit:
-          value: CHS SUMMARY
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00100773}) + ":CHS")'
+        age_at_procedure:
+          expr: '{pht001452.phv00100487} * 365'
         procedure_concept:
-          expr: 'case(({phv00100782} == 1, "OMOP:4184832"))'
+          value: OMOP:4184832
+        procedure_status:
+          populated_from: phv00100782
+          value_mappings:
+            '1': PRESENT
+            '0': ABSENT
         procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT
 - class_derivations:
     Procedure:
       populated_from: pht001490
+      filter_rows: "str({phv00105981}) in ['1', '0']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00105099
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00105099}) + ":CHS")'
         associated_visit:
-          value: CHS YEAR 5 NEW
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00105099}) + ":CHS YEAR 5 NEW")'
         procedure_concept:
-          expr: 'case(({phv00105981} == 1, "OMOP:4184832"))'
+          value: OMOP:4184832
+        procedure_status:
+          populated_from: phv00105981
+          value_mappings:
+            '1': PRESENT
+            '0': ABSENT
         procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT
 - class_derivations:
     Procedure:
       populated_from: pht003699
+      filter_rows: "str({phv00197455}) in ['1', '0', '8']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00197394
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00197394}) + ":CHS")'
         associated_visit:
-          value: CHS PSG 1
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00197394}) + ":CHS PSG 1")'
         procedure_concept:
-          expr: 'case(({phv00197455} == 1, "OMOP:4184832"))'
+          value: OMOP:4184832
+        procedure_status:
+          populated_from: phv00197455
+          value_mappings:
+            '1': PRESENT
+            '0': ABSENT
+            '8': UNKNOWN
         procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT

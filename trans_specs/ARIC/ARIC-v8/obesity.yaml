@@ -1,17 +1,22 @@
 - class_derivations:
-    MeasurementObservation:
+    Condition:
       populated_from: pht006415
+      filter_rows: "str({phv00294619}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00294559
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00294559}) + ":ARIC")'
         associated_visit:
-          value: ARIC EXAM 5
-          range: string
-        value_enum:
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00294559}) + ":ARIC EXAM 5")'
+        condition_concept:
+          value: MONDO:0005139
+        condition_status:
           populated_from: phv00294619
           value_mappings:
             '0': ABSENT
             '1': PRESENT
-        observation_type:
-          value: OMOP:433736
-          range: string
+        condition_provenance:
+          value: STUDY_RECORD
+        associated_evidence:
+          value: "BMI >= 40"
+        relationship_to_participant:
+          value: ONESELF

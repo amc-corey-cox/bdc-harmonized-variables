@@ -1,94 +1,77 @@
 - class_derivations:
     Condition:
       populated_from: pht000998
+      filter_rows: "str({phv00078482}) in ['0', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00078435
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00078435}) + ":WHI")'
         age_at_condition_start:
-          expr: case((phv00078482 == 1, {phv00078483} * 365))
+          expr: case(({phv00078482} == 1, {phv00078483} * 365))
         associated_visit:
-          value: WHI ELIGIBILITY
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00078435}) + ":WHI SCREENING")'
         condition_concept:
           value: MONDO:0005068
-          range: string
         condition_status:
           populated_from: phv00078482
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: PATIENT_SELF_REPORT_DR_CONFIRMED
+        # associated_evidence:
+        #   value: "self-report questionnaire"
         relationship_to_participant:
           value: ONESELF
-          range: string
 - class_derivations:
     Condition:
       populated_from: pht003407
+      filter_rows: "str({phv00193169}) in ['0', '1']"
+      joins:
+        pht000998:
+          source_key: phv00193141
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00193141
-        associated_visit:
-          value: WHI OUTCOMES - CLINICAL TRIALS + OBSERVATIONAL STUDY ADJUDICATED
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00193141}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00193169} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00193170}))'
         condition_concept:
           value: MONDO:0005068
-          range: string
         condition_status:
           populated_from: phv00193169
           value_mappings:
             '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: PHYSICIAN_ADJUDICATION
+        # associated_evidence:
+        #   value: "adjudicated event"
         relationship_to_participant:
           value: ONESELF
-          range: string
 - class_derivations:
     Condition:
       populated_from: pht006223
+      filter_rows: "str({phv00283527}) in ['1']"
+      joins:
+        pht000998:
+          source_key: phv00283451
+          lookup_key: phv00078435
       slot_derivations:
         associated_participant:
-          populated_from: phv00283451
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00283451}) + ":WHI")'
+        age_at_condition_start:
+          expr: 'case(({phv00283527} == 1, ({pht000998.phv00078437} * 365 - {pht000998.phv00078436}) + {phv00283452}))'
         associated_visit:
-          value: WHI UNC HEART FAILURE DETAILS
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00283451}) + ":WHI UNC HEART FAILURE DETAILS")'
         condition_concept:
           value: MONDO:0005068
-          range: string
         condition_status:
           populated_from: phv00283527
           value_mappings:
-            '0': ABSENT
             '1': PRESENT
         condition_provenance:
-          value: CLINICAL_DIAGNOSIS
-          range: string
+          value: HEALTH_RECORD
+        # associated_evidence:
+        #   value: "hospital record abstraction"
         relationship_to_participant:
           value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
-      populated_from: pht006223
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00283451
-        associated_visit:
-          value: WHI UNC HEART FAILURE DETAILS
-          range: string
-        condition_concept:
-          value: MONDO:0005068
-          range: string
-        condition_status:
-          populated_from: phv00283527
-          value_mappings:
-            '0': ABSENT
-            '1': PRESENT
-        condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string

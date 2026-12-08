@@ -1,164 +1,51 @@
 - class_derivations:
     Condition:
-      populated_from: pht001112
+      populated_from: pht001123
+      filter_rows: "str({phv00087853}) in ['0', '1']"
+      joins:
+        pht001116:
+          source_key: phv00087848
+          lookup_key: phv00084441
       slot_derivations:
         associated_participant:
-          populated_from: phv00083440
-        associated_visit:
-          value: MESA AIR SPIROMETRY
-          range: string
-        condition_concept:
-          value: MONDO:0005068
-          range: string
-        condition_status:
-          populated_from: phv00083492
-          value_mappings:
-            '0': ABSENT
-        condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
-      populated_from: pht001114
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00083675
-        associated_visit:
-          value: MESA LUNG SPIROMETRY
-          range: string
-        condition_concept:
-          value: MONDO:0005068
-          range: string
-        condition_status:
-          populated_from: phv00083727
-          value_mappings:
-            '0': ABSENT
-            '1': HISTORICAL
-        condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
-      populated_from: pht001116
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00084441
-        associated_visit:
-          value: MESA CLASSIC EXAM 1
-          range: string
-        condition_concept:
-          value: MONDO:0005068
-          range: string
-        condition_status:
-          populated_from: phv00174566
-          value_mappings:
-            '0': ABSENT
-        condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
-      populated_from: pht001117
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00085751
-        associated_visit:
-          value: MESA CLASSIC EXAM 2
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00087848}) + ":MESA")'
         age_at_condition_start:
-          expr: case(({phv00085756} == 1, {phv00085757} * 365))
-        age_at_condition_end:
-          expr: case(({phv00085756} == 1, {phv00085757} * 365))        
+          expr: 'case(({phv00087853} == 1, ({pht001116.phv00084442} * 365) + {phv00087855}))'
         condition_concept:
           value: MONDO:0005068
-          range: string
         condition_status:
-          populated_from: phv00085756
+          populated_from: phv00087853
           value_mappings:
             '0': ABSENT
-            '1': HISTORICAL
-            '9': UNKNOWN
-            '-9': UNKNOWN
+            '1': PRESENT
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PHYSICIAN_ADJUDICATION
         relationship_to_participant:
           value: ONESELF
-          range: string
+        # associated_evidence:
+        #   value: "hospital record abstraction"
+        #   range: string
 - class_derivations:
     Condition:
       populated_from: pht001121
+      filter_rows: "str({phv00087142}) in ['0', '1', '9']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00087070
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00087070}) + ":MESA")'
         associated_visit:
-          value: MESA FAMILY
-          range: string
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00087070}) + ":MESA FAMILY")'
         condition_concept:
           value: MONDO:0005068
-          range: string
         condition_status:
           populated_from: phv00087142
           value_mappings:
             '0': ABSENT
-            '1': HISTORICAL
+            '1': PRESENT
             '9': UNKNOWN
         condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+          value: PATIENT_SELF_REPORT
         relationship_to_participant:
           value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
-      populated_from: pht001122
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00087666
-        associated_visit:
-          value: MESA FAMILY SPIROMETRY
-          range: string
-        condition_concept:
-          value: MONDO:0005068
-          range: string
-        condition_status:
-          populated_from: phv00087718
-          value_mappings:
-            Major Q Wave abnormalities [old Myocardial Infa...: HISTORICAL
-        condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string
-- class_derivations:
-    Condition:
-      populated_from: pht003091
-      slot_derivations:
-        associated_participant:
-          populated_from: phv00176007
-        associated_visit:
-          value: MESA CLASSIC EXAM 5
-          range: string
-        condition_concept:
-          value: MONDO:0005068
-          range: string
-        condition_status:
-          populated_from: phv00176500
-          value_mappings:
-            Major Q Wave abnormalities [old Myocardial Infa...: HISTORICAL
-        condition_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
-        relationship_to_participant:
-          value: ONESELF
-          range: string
+        # associated_evidence:
+        #   value: "self-report questionnaire"
+        #   range: string

@@ -1,180 +1,239 @@
 - class_derivations:
     Procedure:
       populated_from: pht000023
+      filter_rows: "str({phv00004772}) in ['0', '2', '.', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00004939
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00004939}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00004939}) + ":FHS ORIGINAL EXAM 21")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00004772
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '0': ABSENT
+            '2': UNKNOWN
+            '.': UNKNOWN
+            '1': PRESENT
 - class_derivations:
     Procedure:
       populated_from: pht000024
+      filter_rows: "str({phv00005072}) in ['2', '0', '1', '.']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00005557
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00005557}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00005557}) + ":FHS ORIGINAL EXAM 22")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00005072
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '2': UNKNOWN
+            '0': ABSENT
+            '1': PRESENT
+            '.': UNKNOWN
 - class_derivations:
     Procedure:
       populated_from: pht000026
+      filter_rows: "str({phv00006202}) in ['2', '0', '.', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00006031
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00006325}) + ":FHS")'
         associated_visit:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00006031}) + ":FHS ORIGINAL EXAM 24")'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00006325}) + ":FHS ORIGINAL EXAM 24")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00006202
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '2': UNKNOWN
+            '0': ABSENT
+            '.': UNKNOWN
+            '1': PRESENT
 - class_derivations:
     Procedure:
       populated_from: pht000027
+      filter_rows: "str({phv00006598}) in ['0', '2', '1', '.']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00006663
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00006663}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00006663}) + ":FHS ORIGINAL EXAM 25")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00006598
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '0': ABSENT
+            '2': UNKNOWN
+            '1': PRESENT
+            '.': UNKNOWN
 - class_derivations:
     Procedure:
       populated_from: pht000028
+      filter_rows: "str({phv00007032}) in ['1', '.', '0', '2']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00007095
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00007095}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00007095}) + ":FHS ORIGINAL EXAM 26")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00007032
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '1': PRESENT
+            '.': UNKNOWN
+            '0': ABSENT
+            '2': UNKNOWN
 - class_derivations:
     Procedure:
       populated_from: pht000029
+      filter_rows: "str({phv00007465}) in ['0', '2', '.', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00007534
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00007534}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00007534}) + ":FHS ORIGINAL EXAM 27")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00007465
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '0': ABSENT
+            '2': UNKNOWN
+            '.': UNKNOWN
+            '1': PRESENT
 - class_derivations:
     Procedure:
       populated_from: pht000034
+      filter_rows: "str({phv00009388}) in ['2', '0', '1', '.']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00009579
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00009579}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00009579}) + ":FHS OFFSPRING EXAM 5")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00009388
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '2': UNKNOWN
+            '0': ABSENT
+            '1': PRESENT
+            '.': UNKNOWN
 - class_derivations:
     Procedure:
       populated_from: pht000035
+      filter_rows: "str({phv00009896}) in ['2', '0', '.', '1']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00010138
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00010138}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00010138}) + ":FHS OFFSPRING EXAM 6")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00009896
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '2': UNKNOWN
+            '0': ABSENT
+            '.': UNKNOWN
+            '1': PRESENT
 - class_derivations:
     Procedure:
       populated_from: pht000036
+      filter_rows: "str({phv00010351}) in ['.', '1', '2', '0']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00010139
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00010694}) + ":FHS")'
         associated_visit:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00010139}) + ":FHS OFFSPRING EXAM 7")'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00010694}) + ":FHS OFFSPRING EXAM 7")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00010351
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '.': UNKNOWN
+            '1': PRESENT
+            '2': UNKNOWN
+            '0': ABSENT
 - class_derivations:
     Procedure:
       populated_from: pht000395
+      filter_rows: "str({phv00055299}) in ['0', '1', '8']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00056635
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00056635}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00056635}) + ":" + case(({phv00056607} == ''1'', ''FHS OFFSPRING SHHS EXAM 1''), ({phv00056607} == ''7'', ''FHS OMNI 1 SHHS EXAM 1''), (True, ''FHS UNKNOWN VISIT'')))'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00055299
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '0': ABSENT
+            '1': PRESENT
+            '8': UNKNOWN
 - class_derivations:
     Procedure:
       populated_from: pht000692
+      filter_rows: "str({phv00070491}) in ['.', '1', '2', '0']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00070736
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00070736}) + ":FHS")'
         associated_visit:
           expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00070736}) + ":FHS ORIGINAL EXAM 28")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00070491
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '.': UNKNOWN
+            '1': PRESENT
+            '2': UNKNOWN
+            '0': ABSENT
 - class_derivations:
     Procedure:
       populated_from: pht000747
+      filter_rows: "str({phv00072203}) in ['0', '1', '2', '.']"
       slot_derivations:
         associated_participant:
-          populated_from: phv00072044
+          expr: 'uuid5("https://w3id.org/bdchm/Participant", str({phv00072580}) + ":FHS")'
         associated_visit:
-          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00072044}) + ":FHS OFFSPRING EXAM 8")'
+          expr: 'uuid5("https://w3id.org/bdchm/Visit", str({phv00072580}) + ":FHS OFFSPRING EXAM 8")'
         procedure_concept:
+          value: OMOP:4184832
+        procedure_provenance:
+          value: PATIENT_SELF_REPORT
+        procedure_status:
           populated_from: phv00072203
           value_mappings:
-            '1': OMOP:4184832
-        procedure_provenance:
-          value: PATIENT_SELF-REPORTED_CONDITION
-          range: string
+            '0': ABSENT
+            '1': PRESENT
+            '2': UNKNOWN
+            '.': UNKNOWN

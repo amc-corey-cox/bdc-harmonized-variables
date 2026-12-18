@@ -21,14 +21,14 @@ Each cohort directory contains one or more data version subdirectories named `<C
 | Cohort | phs | BDC Version | Directory | Files |
 |--------|-----|-------------|-----------|-------|
 | ARIC | phs000280 | v8 | `ARIC/ARIC-v8/` | 100 |
-| CARDIA | phs000285 | v3 | `CARDIA/CARDIA-v3/` | 85 |
+| CARDIA | phs000285 | v3 | `CARDIA/CARDIA-v3/` | 81 |
 | CHS | phs000287 | v7 | `CHS/CHS-v7/` | 85 |
 | COPDGene | phs000179 | v7 | `COPDGene/COPDGene-v7/` | 52 |
 | FHS | phs000007 | v35 | `FHS/FHS-v35/` | 111 |
 | HCHS/SOL | phs000810 | v2 | `HCHS/HCHS-v2/` | 78 |
 | JHS | phs000286 | v7 | `JHS/JHS-v7/` | 86 |
 | LTRC | phs001662 | v4 | `LTRC/LTRC-v4/` | 20 |
-| MESA | phs000209 | v13 | `MESA/MESA-v13/` | 119 |
+| MESA | phs000209 | v13 | `MESA/MESA-v13/` | 117 |
 | SPIROMICS | phs001119 | v1 | `SPIROMICS/SPIROMICS-v1/` | 24 |
 | WHI | phs000200 | v12 | `WHI/WHI-v12/` | 73 |
 
